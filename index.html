@@ -285,6 +285,10 @@
   .kpi.warn { text-align:center; }
   .kpi.warn .kpi-meta { text-align:center; }
   .kpi-grid .kpi.amber { grid-column:1/-1; }
+
+.copy{text-align:center;margin:18px 0 6px;padding:14px;border-top:1px solid #d5e3e6;color:#64808A;font-size:.8rem;line-height:1.9}
+.copy strong{display:block;color:#0F5E6B;font-size:1rem}
+.copy-links{display:flex;justify-content:center;gap:10px}.copy-links a{color:#0F5E6B;text-decoration:none;font-weight:700;background:#E2F2F3;border-radius:999px;padding:2px 14px}
 </style>
 </head>
 <body>
@@ -335,6 +339,12 @@
       <h2>📊 أحدث وصولات التوريد</h2>
       <div class="table-wrap"><table id="recentReceiptsTable"></table></div>
     </div>
+    <footer class="copy">
+      <div>© 2026 جميع الحقوق محفوظة</div>
+      <strong>أنس أحمد رزق</strong>
+      <div class="copy-links"><a href="tel:01001316485">📞 01001316485</a><a href="https://wa.me/201001316485" target="_blank" rel="noopener">💬 واتساب</a></div>
+      <small>الإصدار 5.7</small>
+    </footer>
   </section>
 
   <!-- Receipt Log / Supply Voucher -->
@@ -500,7 +510,14 @@
   <button class="q-tile" onclick="exportBackup()"><span class="icon-3d ic-blue">💾</span><span>نسخ احتياطي</span></button>
   <button class="q-tile" onclick="document.getElementById('importFile').click()"><span class="icon-3d ic-blue">📂</span><span>استعادة نسخة</span></button>
   <button class="q-tile" onclick="clearAllMoney()"><span class="icon-3d ic-blue">🗑️</span><span>تصفير الفلوس</span></button>
-</div></section>
+</div>
+    <footer class="copy">
+      <div>© 2026 جميع الحقوق محفوظة</div>
+      <strong>أنس أحمد رزق</strong>
+      <div class="copy-links"><a href="tel:01001316485">📞 01001316485</a><a href="https://wa.me/201001316485" target="_blank" rel="noopener">💬 واتساب</a></div>
+      <small>الإصدار 5.7</small>
+    </footer>
+</section>
 
 </main>
 <nav class="bottom-nav no-print">
@@ -957,7 +974,7 @@ function drawReceipt(r) {
   const W = 1080, pills = (r.monthsList && r.monthsList.length) ? r.monthsList : ['-'];
   const pillRows = Math.ceil(pills.length / 3), monthsH = 110 + pillRows * 92;
   const notesH = r.notes ? 90 : 0;
-  const H = 640 + 250 + monthsH + 30 + 200 + notesH + 240;
+  const H = 640 + 250 + monthsH + 30 + 200 + notesH + 310;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
   g.direction = 'rtl'; g.textBaseline = 'middle';
@@ -1017,6 +1034,7 @@ function drawReceipt(r) {
   text('توقيع أمين الصندوق', W - 80, y + 150, 28, '#8AA0A8');
   text('توقيع الساكن', 80, y + 150, 28, '#8AA0A8', 'left');
   g.fillStyle = '#B7C9CD'; g.fillRect(W - 380, y + 210, 300, 2); g.fillRect(80, y + 210, 300, 2);
+  text('© جميع الحقوق محفوظة — أنس أحمد رزق — 01001316485', W / 2, y + 275, 26, '#8AA0A8', 'center', 700, W - 100);
   return c;
 }
 
